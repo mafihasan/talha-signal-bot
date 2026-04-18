@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: talha-signals-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 2
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
+      - key: LICENSE_KEYS
+        value: TALHA-PRO-2026,TALHA-VIP-001,TALHA-PREMIUM-777
+      - key: LICENSE_EXPIRY_DAYS
+        value: "30"
+      - key: QUOTEX_API_BASE
+        value: https://quotex-api.jummuubot.workers.dev/?pairs=
